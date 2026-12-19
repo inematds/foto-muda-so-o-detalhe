@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change Just One Detail — point to a part of the photo and the AI changes only that part</title>
+<meta name="description" content="Asked for a different shirt and got a different person? Use ready-to-use AI prompts to change just the outfit, color, lettering, or background. Then use the checklist to review the result.">
+<meta property="og:title" content="Change Just One Detail: the AI changes only the part of the photo you point to">
+<meta property="og:description" content="Ready-to-use prompts to change the outfit, brand color, lettering, or background and keep the rest of your photo intact. Free at inema.club.">
+<meta property="og:image" content="https://inematds.github.io/foto-muda-so-o-detalhe/guia/assets/banner-en.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/foto-muda-so-o-detalhe/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/foto-muda-so-o-detalhe/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/foto-muda-so-o-detalhe/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+/* só as cenas deste guia */
+.scan .dep[data-at]{opacity:0}
+.scan .dep[data-at].on{opacity:1}
+.palco{position:relative;height:190px}
+.cabide{position:absolute;top:6px;left:25px;width:70px;height:18px;border:3px solid var(--mut);border-bottom:none;border-radius:40px 40px 0 0}
+.casaco{position:absolute;top:22px;left:0;width:120px;height:150px;border-radius:18px 18px 10px 10px;overflow:hidden;border:1px solid var(--line)}
+.pano{position:absolute;inset:0}
+.pano.bol{background:#1d4ed8 radial-gradient(circle,#e0e7ff 3px,transparent 4px) 0 0/16px 16px}
+.pano.vaca{background:#f8fafc radial-gradient(ellipse 14px 10px at 30% 30%,#111 98%,transparent) ,radial-gradient(ellipse 18px 12px at 70% 60%,#111 98%,transparent),radial-gradient(ellipse 10px 8px at 40% 80%,#111 98%,transparent);background-color:#f8fafc}
+.contorno{position:absolute;inset:0;border:3px dashed var(--amb);border-radius:18px 18px 10px 10px}
+.balao{position:absolute;right:0;top:40px;max-width:calc(100% - 140px);margin:0;padding:8px 10px;font-size:.82rem;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.fica,.igual,.gota{margin:10px 0 0;font:600 .85rem Inter,sans-serif;color:var(--txt)}
+.cartaz{position:relative;margin:4px auto 0;max-width:260px;padding:14px;border-radius:12px;background:var(--card);border:1px solid var(--line);text-align:center}
+.faixa{position:relative;height:46px;border-radius:8px;background:#a3a3a3;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.faixa-nova{position:absolute;inset:0;background:#FACC15}
+.faixa span{position:relative;font:800 1.1rem Sora,sans-serif;color:#1a1206;letter-spacing:.06em}
+.cartaz-txt{margin:8px 0 0;font-size:.85rem;color:var(--mut)}
+.codigo,.fonte-chip{display:inline-block;margin:12px 6px 0 0;padding:4px 10px;border-radius:999px;border:1px solid var(--amb);font:600 .82rem "JetBrains Mono",monospace}
+.mira{display:inline-block;margin-top:8px;font:600 .8rem Sora,sans-serif;color:var(--amb)}
+.poster{position:relative;margin:4px auto 0;max-width:260px;height:120px;padding:14px;border-radius:12px;background:var(--card);border:1px solid var(--line);text-align:center}
+.poster .tit{position:absolute;left:0;right:0;top:22px;margin:0;font-size:1.6rem}
+.poster .antes{font-family:Georgia,"Times New Roman",serif;font-style:italic}
+.poster .depois{font:800 1.6rem Sora,sans-serif;background:var(--card)}
+.poster-sub{position:absolute;left:0;right:0;bottom:14px;margin:0;font-size:.85rem;color:var(--mut)}
+.duas-cenas{display:flex;gap:12px;align-items:center;justify-content:center}
+.foto-fundo{position:relative;width:130px;height:130px;border-radius:12px;background:linear-gradient(135deg,#0e7490,#22d3ee);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.xadrez{position:absolute;inset:0;background:conic-gradient(#d4d4d8 25%,#fafafa 0 50%,#d4d4d8 0 75%,#fafafa 0) 0 0/16px 16px}
+.pote{position:relative;width:58px;height:70px;border-radius:10px 10px 16px 16px;background:#be185d;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 10px 0 #f9a8d4}
+.pote span{font:700 .72rem Sora,sans-serif;color:#fff}
+.pote.mini{width:40px;height:48px}
+.contorno-p{position:absolute;left:50%;top:50%;width:68px;height:80px;margin:-40px 0 0 -34px;border:3px dashed var(--amb);border-radius:12px}
+.cardapio{width:110px;padding:10px;border-radius:12px;background:#fffbeb;color:#1a1206;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.cardapio p{margin:0;font:700 .8rem Sora,sans-serif}
+.cardapio .preco{font-weight:800}
+@media (prefers-reduced-motion: reduce){.scan [data-at]{transition:none}}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🎯 Change Just One Detail</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Sections"><a href="#jeitos">4 prompts</a><a href="#importantes">Questions</a><a href="#comecar">In practice</a><a href="#prova">Measured</a></nav>
+  <span class="lang" aria-label="Language"><a href="../">PT</a><a class="on" aria-current="true" href="./">EN</a><a href="../es/">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Change Just One Detail</span> <span class="esp">Targeted photo editing with AI</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">You point to a spot.</span> <span class="l">The AI edits just that.</span> <span class="l">The rest stays the same.</span></span>
+</h1>
+<p class="lead">You ask for a different shirt color and get a different person, with a new face and a new background. Every prompt takes you further from the photo you liked. The Change Just One Detail kit gives you a prompt that tells the AI what to change and what to keep the same. It also includes a checklist to help you check the edit before you use it.</p>
+</div>
+<figure class="f2"><img alt="Change Just One Detail banner showing a coat in a photo on a phone. Only the coat is outlined in yellow and changes patterns." height="788" src="../assets/banner-en.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copy the prompt and get started</a>
+<a class="btn ghost" href="#jeitos">See all 4 prompts</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Free and easy to use. Just copy and paste the prompt.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Works with the image AI you already use if it accepts a photo and a text prompt.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>7 of 7 prompt builder tests passed on December 19, 2026.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="A white button-up shirt with one button replaced by a red one. The rest stays the same." height="733" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">In one sentence</p>
+<p class="frase"><strong>You want to fix one detail without spoiling an already good photo.</strong> This free kit gives you three things:</p>
+<ul class="tres-j">
+<li>ready-to-use prompts to change an outfit, apply your exact brand color, switch to a font by name, and remove the background;</li>
+<li>a checklist with nine things to check when you compare the old photo and the new one side by side;</li>
+<li>an optional prompt builder, a small program that writes the right prompt for your photo.</li>
+</ul>
+<p class="mut">The AI image tool you choose edits the photo. The kit writes the prompt and shows you how to check the result.</p>
+<h2 style="margin-top:44px">What is targeted editing?</h2>
+<p class="sub">You ask the AI to change just one part of an image, like a jacket, a stripe on a poster, or a title, and keep everything else the same. Image tools now let you tap or mark the area and ask for a change. A good prompt says what to change and what to keep the same.</p>
+
+<p class="analogia"><b>Like in everyday life:</b> It's like taking your pants to a tailor and saying, "Just hem them." If you hand them over and say, "Make them better," the tailor might change the waist, the pockets, or even the color.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Who it is for</p>
+<h2>It’s for you if…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Store counter with a printed product photo and a phone beside it" class="quem-img" height="507" loading="lazy" src="../assets/quem-negocio.jpg" width="760"/>
+<h3>You make graphics for your business</h3>
+<p>Your product photo looks great. You just need to change one detail, like the packaging color, the label, or the background. You want to keep the rest of the photo as it is.</p>
+<p class="usa">Use the swap prompt and the background removal prompt</p></article>
+<article class="pub"><img alt="Phone on a table showing a sale poster next to a notebook" class="quem-img" height="507" loading="lazy" src="../assets/quem-redes.jpg" width="760"/>
+<h3>You post on social media from your phone</h3>
+<p>Maybe it’s a sale poster, an invitation, or a menu. You want to change the headline font or swap the product in an ad while keeping everything else in place.</p>
+<p class="usa">Use the font prompt and the checklist</p></article>
+<article class="pub"><img alt="Color swatches and a yellow business card on a light-colored table" class="quem-img" height="507" loading="lazy" src="../assets/quem-marca.jpg" width="760"/>
+<h3>You manage your brand colors</h3>
+<p>Your brand uses a specific shade of yellow. The AI keeps giving you a different shade. You want to enter the color code and get that exact shade.</p>
+<p class="usa">Use the exact color prompt</p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Banner with the kit’s six cards: change the outfit, match an exact color, choose a font by name, remove the background, check, and fix" height="788" loading="lazy" src="../assets/banner-grade-en.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">How it works</p>
+<h2>Edit one part of your photo in 4 steps</h2>
+<p class="sub">You point out what to change and check the result. The AI makes the edit.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>You choose what to change</h3></header>
+<div class="quem"><span class="tag">You</span><p>Describe the part as it looks in the photo ("the blue polka-dot coat") and say what you want instead ("a cow-print pattern"). If the tool lets you tap or mark the area, do that too.</p></div>
+<p class="porque"><span>Why</span> The more clearly you describe the part, the less the AI has to guess.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>You say what should stay the same</h3></header>
+<div class="quem"><span class="tag">You</span><p>Copy a ready-to-use prompt. It already lists what to keep the same: the person and their face, the pose, the lighting, the background, and the other colors. Or let the prompt builder write it for you.</p></div>
+<p class="porque"><span>Why</span> If the prompt only says what to change, the AI might redo the whole photo.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>The AI edits the photo</h3></header>
+<div class="quem"><span class="tag ia">The AI</span><p>Add the photo and paste the prompt into the AI image tool you use. It gives you back the edited photo.</p></div>
+<p class="porque"><span>Why</span> The kit gives you prompts you can use with any tool that accepts a photo and a written prompt.</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>You compare the photos side by side</h3></header>
+<div class="quem"><span class="tag">You</span><p>Put the original photo next to the edited one and go through the checklist: face, pose, background, edges, color, and lettering. Did anything else change? Ask the AI to fix just that part.</p></div>
+<p class="porque"><span>Why</span> Even small edits can go wrong. Checking takes two minutes and can save the photo.</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">The 4 prompts</p>
+<h2>4 prompts for changing just one detail</h2>
+<p class="sub">Each animation shows a prompt from the kit in action on a sample photo. See what you point out, what changes, and what stays the same.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan cn-troca" data-cena="4" data-ms="900"><div class="ctl"><span>Change the pattern</span><button data-btn="" type="button">Pause</button></div>
+<div class="palco">
+<div class="cabide"></div>
+<div class="casaco"><div class="pano bol"></div><div class="pano vaca dep" data-at="3"></div><div class="contorno" data-at="1"></div></div>
+<p class="balao" data-at="2">"Change only the coat to a cow print. Keep everything else the same."</p>
+</div>
+<p class="fica" data-at="4">✓ same hanger, background, and lighting</p>
+</div>
+<div class="jl-txt">
+<p class="num">Prompt 1</p>
+<h3>Change the clothing and keep the same person</h3>
+<p class="bom">The garment changes. The person, pose, and background stay the same.</p>
+<p>You name the garment ("the blue polka-dot coat"), describe the change, and say what to keep the same. The coat gets a cow print. The person in the photo stays the same and keeps the same pose.</p>
+<p class="analogia"><b>Like in everyday life:</b> change the couch cover. The room stays the same.</p>
+<ul class="chips"><li>one garment per prompt</li><li>end with "keep everything else the same"</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan cn-cor" data-cena="4" data-ms="900"><div class="ctl"><span>Use a color code</span><button data-btn="" type="button">Pause</button></div>
+<div class="cartaz"><div class="faixa"><div class="faixa-nova dep" data-at="3"></div><span>SALE</span></div><p class="cartaz-txt">Saturday, 9 a.m. to 6 p.m.</p></div>
+<p class="codigo" data-at="2">exact color: <b>#FACC15</b></p>
+<p class="gota" data-at="4">eyedropper: #FACC15 ✓ matches the code</p>
+<span class="mira" data-at="1">↳ the banner</span>
+</div>
+<div class="jl-txt">
+<p class="num">Prompt 2</p>
+<h3>Match your exact brand color</h3>
+<p class="bom">Give the AI your color code to get the exact shade of yellow you want.</p>
+<p>Each brand color has a six-character code made up of letters and numbers, like #FACC15. Put the code in the prompt, and the AI applies that color to the area you specify. Then use an image editor's eyedropper to check whether the color matches.</p>
+<p class="analogia"><b>Like in everyday life:</b> bring your color code to the paint store so you go home with the right shade.</p>
+<ul class="chips"><li>use a code in #RRGGBB format</li><li>check with the eyedropper</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan cn-letra" data-cena="4" data-ms="900"><div class="ctl"><span>Use a font by name</span><button data-btn="" type="button">Pause</button></div>
+<div class="poster"><p class="tit antes">June Festival</p><p class="tit depois dep" data-at="3">June Festival</p><p class="poster-sub">on the 24th in the town square</p></div>
+<p class="fonte-chip" data-at="2">font: <b>Montserrat</b></p>
+<p class="igual" data-at="4">✓ same text, letter by letter · same position</p>
+<span class="mira" data-at="1">↳ the title</span>
+</div>
+<div class="jl-txt">
+<p class="num">Prompt 3</p>
+<h3>Change the poster font by name</h3>
+<p class="bom">The font changes. The text stays the same.</p>
+<p>A font is the style of the letters. Each font has a name, like Montserrat, Roboto, or Lobster. Name the font in the prompt and tell the AI to keep the text exactly as it is. Then check it letter by letter. The AI can still change a letter.</p>
+<p class="analogia"><b>Like in everyday life:</b> ask the print shop for "the same banner, with the font from our sign."</p>
+<ul class="chips"><li>use the exact font name</li><li>check the text letter by letter</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan cn-recorte" data-cena="4" data-ms="900"><div class="ctl"><span>Remove the background</span><button data-btn="" type="button">Pause</button></div>
+<div class="duas-cenas">
+<div class="foto-fundo"><div class="xadrez dep" data-at="2"></div><div class="pote"><span>jam</span></div><div class="contorno-p" data-at="1"></div></div>
+<div class="cardapio" data-at="3"><p>Menu</p><div class="pote mini"><span>jam</span></div><p class="preco">R$ 18</p></div>
+</div>
+<p class="fica" data-at="4">✓ zoomed in to check that the whole product is intact</p>
+</div>
+<div class="jl-txt">
+<p class="num">Prompt 4</p>
+<h3>Keep just the product</h3>
+<p class="bom">You get the whole product image, ready to paste into a menu, invitation, or ad.</p>
+<p>Point out the product and ask for a cutout with a transparent background. Then paste it wherever you need it. Before you use it, zoom in to check the edges. A cord, a finger, or a handle might be missing.</p>
+<p class="analogia"><b>Like in everyday life:</b> peel a sticker off its backing in one piece.</p>
+<ul class="chips"><li>transparent background</li><li>zoom in to check the edges</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>Change the clothing</th><th>Match the exact color</th><th>Use a font by name</th><th>Remove the background</th></tr></thead>
+<tbody>
+<tr><th>You point out</th><td>the garment</td><td>the area to recolor</td><td>the title or text</td><td>the product</td></tr>
+<tr><th>You specify</th><td>what to change it to</td><td>the code (#RRGGBB)</td><td>the font name</td><td>"transparent background"</td></tr>
+<tr><th>What stays the same</th><td>person, face, pose, background</td><td>text and other colors</td><td>the text and its position</td><td>the product's shape, color, and label</td></tr>
+<tr><th>Check</th><td>the face and hands</td><td>the code with the eyedropper</td><td>the text letter by letter</td><td>the edges by zooming in</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Important questions</p>
+<h2>Two questions before you trust the results</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span>Does the AI always follow the prompt now?</h3>
+<p class="sub">No. It follows the prompt much more often now, but it still makes mistakes. It might change a hand near a coat, erase the end of a strap, or change a letter in the title.</p>
+<div class="duas">
+<div class="bloco">
+<h3>What changed</h3>
+<p>Before, every prompt gave you a new photo, and you had to hope for the best. Now you can tap or mark the area you want to change. Point to it and ask for a specific fix.</p>
+</div>
+<div class="bloco">
+<h3>What you still need to do</h3>
+<ul class="lista sim">
+<li><div><strong>Save the original photo</strong><span>Use it to check the edited version.</span></div></li>
+<li><div><strong>Check them side by side</strong><span>The checklist takes two minutes.</span></div></li>
+<li><div><strong>Ask for just the fix</strong><span>If anything else changed, point to that spot and use a short prompt.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> your phone’s autocorrect usually gets it right, and you still read the message before sending it.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span>So has Canva fallen behind?</h3>
+<p class="sub">No. It’s still a good place to put together your whole design. Now anyone can fix a photo, and the prompt in this kit works in both tools.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Canva</h3>
+<p>Since March 2026, Canva’s Magic Layers has been able to split a finished image into layers for the text, objects, and background. Each piece stays intact, and you can rearrange them yourself.</p>
+</div>
+<div class="bloco">
+<h3>Google</h3>
+<p>On December 8, 2026, Google released Nano Banana 3. It can edit just the object you tap, split the image into layers, use color codes and font names, and remove the background. If you want the lighting and shadows to follow an object as you move it, you’ll need Google Flow, Google’s creative tool. Usage limits depend on your plan.</p>
+</div>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> a toolbox is handy, and so is having the right wrench for a bolt. There’s room for both.</p>
+</div>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Before you start</p>
+<h2>What you need and what the kit can’t promise</h2>
+<p class="sub"><strong>Cost:</strong> The kit is free. Your image AI tool sets usage limits based on your plan (checked on December 19, 2026).</p>
+<div class="duas">
+<div class="bloco">
+<h3>What you need</h3>
+<ul class="lista sim">
+<li><div><strong>An image AI tool that accepts a photo and a text prompt.</strong><span>Try the Gemini app, Canva, or another tool you already use. You can use your phone or computer.</span></div></li>
+<li><div><strong>A saved copy of the original photo.</strong><span>Edit a separate copy. Use the original to check what changed.</span></div></li>
+<li><div><strong>A computer with Python if you want to use the prompt builder.</strong><span>The prompt builder is written in Python. It was tested on Linux with Python 3.12 on December 19, 2026. If you don’t have Python, use the ready-made prompts.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>What the kit can’t promise</h3>
+<ul class="lista">
+<li><div><strong>Perfect edits.</strong><span>The AI still makes mistakes sometimes. Use the checklist to catch them.</span></div></li>
+<li><div><strong>The same results with every tool.</strong><span>The kit’s tests check only the prompt builder.</span></div></li>
+<li><div><strong>Editing the photo for you.</strong><span>The image AI tool edits the photo. The kit writes the prompt and shows you how to check the result.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">In practice</p>
+<h2>To get started, paste this prompt into your AI</h2>
+<ol class="tres">
+<li><p>Open the AI chat tool you use (Claude, ChatGPT, Gemini), Claude Code, or Codex.</p></li>
+<li><p>Paste the prompt. The AI reads the kit, explains how it works, and asks what you want to change in your photo and what should stay the same.</p></li>
+<li><p>Paste the prompt it writes into your AI image tool and attach your photo. Then check the result against the checklist.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>This text is for the AI. All you need to do is copy it.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copy the prompt</span></button>
+</div>
+<pre id="pedidoTxt">Read the https://github.com/inematds/foto-muda-so-o-detalhe repository (README, PROMPTS.md, and CHECKLIST.md). Explain in plain language how to ask an AI image tool to change just one part of my photo and keep the rest the same. Then help me write the prompt for my photo. Ask which part I want to change, what I want it to look like, whether I have a color code or font name, and what should stay the same. Write the final prompt in the format shown in PROMPTS.md so I can paste it into my AI image tool and attach my photo. When I share the result, help me check it against CHECKLIST.md. If anything else changed, write a prompt to fix just that part. Ask for my permission before installing anything on my computer.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>Just want a prompt you can copy?</h3><p class="mut">All 4 prompts and the prompt for fixes are in <a href="https://github.com/inematds/foto-muda-so-o-detalhe/blob/main/PROMPTS.md" target="_blank" rel="noopener">PROMPTS.md</a>. Replace the text inside &lt; &gt;, then paste the prompt and attach your photo.</p></div>
+<div class="bloco"><h3>Where can I download it?</h3><p class="mut">The kit includes text files and a small program, with no installer. Find it at <a href="https://github.com/inematds/foto-muda-so-o-detalhe" target="_blank" rel="noopener">github.com/inematds/foto-muda-so-o-detalhe</a>.</p></div>
+<div class="bloco"><h3>Are you technical?</h3><p class="mut">You’ll find the commands and files in the <a href="https://github.com/inematds/foto-muda-so-o-detalhe/blob/main/README.en.md" target="_blank" rel="noopener">README</a>. To build it from scratch, see the <a href="https://github.com/inematds/foto-muda-so-o-detalhe/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>See the project in action</h2>
+
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
+<!-- VIDEOS:FIM -->
+</div></section>
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Measured</p>
+<h2>Verified by the kit’s tests</h2>
+<div class="numeros">
+<div class="numero"><b>7 of 7</b><span>automated tests for the prompt builder passed on December 19, 2026. They covered a simple edit with “keep the rest the same,” standardizing color codes, rejecting invalid colors, fonts and cropping, a custom list of details to keep, an incomplete prompt, and exit codes.</span></div>
+<div class="numero"><b>#FACC15</b><span>The prompt builder accepts color codes in several formats ("facc15", "#fc1") and always returns the six-digit format the tools expect. If you enter an invalid code like "yellow", it rejects it and tells you why.</span></div>
+<div class="numero"><b>0</b><span>internet requests. The prompt builder runs on your computer and only writes the prompt.</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">The tests check the program that builds the prompt. They don’t measure the results from each image tool. You’ll find the tests in the kit’s tests folder.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Questions</p>
+<h2>Questions before you start</h2>
+<div class="faq">
+<details><summary>Do I need to know how to code?</summary><p>No. Copy a ready-made prompt, replace the text between &lt; &gt;, and paste it in with your photo. The program that puts the prompt together is optional.</p></details>
+<details><summary>Does it work on my phone?</summary><p>Yes, if your AI image tool works on your phone. The prompt is plain text. Copy and paste it into the app.</p></details>
+<details><summary>Does it cost anything?</summary><p>The kit is free and open to everyone. Your AI image tool has its own rules, and usage limits depend on your plan.</p></details>
+<details><summary>Why say what should stay the same if I only want to change one thing?</summary><p>Because the AI fills in what you leave out. If you don’t list what should stay the same, it might also change the face, background, or lighting.</p></details>
+<details><summary>The color is close, but it doesn’t match the color code. What now?</summary><p>Check it with the eyedropper in an image editor. If it doesn’t match, repeat the color code in a short prompt and ask the AI to change the color in just that spot.</p></details>
+<details><summary>The AI changed a letter on the poster. What should I do?</summary><p>Ask for just that fix. "The word X in the headline is wrong. Write it exactly like this: Y. Leave everything else as is." That’s prompt 5 in the kit.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>Which of your photos would you fix first?</h2>
+<p>The Change Just One Detail kit is free to use online at inema.club.</p>
+<div class="cta"><a class="btn" href="#comecar">Copy the prompt and get started</a></div>
+<p class="tresv"><a href="https://github.com/inematds/foto-muda-so-o-detalhe/blob/main/PROMPTS.md" target="_blank" rel="noopener">Ready-to-use prompts</a><a href="https://github.com/inematds/foto-muda-so-o-detalhe/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Build from scratch (playbook)</a><a href="https://github.com/inematds/foto-muda-so-o-detalhe" target="_blank" rel="noopener">The kit on GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Footer">
+    <span>Change Just One Detail · an INEMA kit</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/foto-muda-so-o-detalhe" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Light theme</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Light theme", "temaEscuro": "Dark theme", "copiado": "Copied", "avisoCopiado": "Prompt copied.", "selecione": "Select the text and copy", "pausar": "Pause", "repetir": "Replay"};
+(function(){
+  var K='foto-muda-so-o-detalhe-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>
