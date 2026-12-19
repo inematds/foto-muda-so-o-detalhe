@@ -1,5 +1,7 @@
 # Muda só o detalhe da foto
 
+[![Muda só o detalhe](guia/assets/banner.jpg)](https://inematds.github.io/foto-muda-so-o-detalhe/guia/)
+
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
 🎬 Vídeo: https://youtube.com/shorts/Z3P2-ZIW_P8
