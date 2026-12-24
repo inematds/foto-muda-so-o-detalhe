@@ -38,6 +38,24 @@ Leia o repositório https://github.com/inematds/foto-muda-so-o-detalhe (o README
 - O limite de uso de cada ferramenta de imagem depende do plano dela.
 - O Canva continua sendo um bom lugar para montar a arte inteira; o kit não substitui editor nenhum.
 
+## O que vem no kit
+
+Este kit serve para você pedir à IA que mude só um pedaço da foto, dizendo também o que tem de ficar igual, e conferir se ela obedeceu. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Pedido para trocar a roupa](PROMPTS.md)**: pede a troca de uma peça de roupa e manda manter o rosto, a pose, a luz e o fundo.
+- **[Pedidos para cartaz: cor e letra](PROMPTS.md)**: pedem a cor da sua marca pelo código dela, ou a letra pelo nome da fonte, sem mudar o texto escrito.
+- **[Pedido para tirar o fundo](PROMPTS.md)**: pede só o produto, com fundo transparente, e manda manter a forma, a cor e o rótulo.
+- **[Pedido de conserto](PROMPTS.md)**: aponta só o que saiu diferente da foto original e pede para voltar aquele ponto como era.
+- **[Checklist da foto nova](CHECKLIST.md)**: guia nove passos para comparar a foto antiga com a nova: rosto, pose, fundo, bordas, cor e letra.
+- **[Montador de pedidos (opcional)](pedido_foto.py)**: escreve o pedido com o pedaço, a mudança e o que fica igual, para você colar na IA. Precisa de Python.
+
+**O que vem junto**
+
+- **[Manual para construir o seu](PLAYBOOK.md)**: mostra como refazer este kit do zero com uma IA de programação, com passos, pedidos e conferência final.
+- **[Testes do montador](tests/test_pedido_foto.py)**: conferem em sete casos se o montador escreve o pedido certo e recusa código de cor inválido. Não testam a IA.
+
 ---
 
 ## Instalação técnica

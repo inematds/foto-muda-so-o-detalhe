@@ -34,6 +34,24 @@ Read the repository at https://github.com/inematds/foto-muda-so-o-detalhe (the R
 - Each image tool's usage limits depend on its plan.
 - Canva is still a good place to put together the entire design. The kit works alongside your image editor.
 
+## What’s in the kit
+
+This kit helps you ask the AI to change just one part of a photo, say what should stay the same, and check whether it followed your instructions. Here’s what you get:
+
+**The essentials**
+
+- **[Prompt to change one garment (in Portuguese)](PROMPTS.md)**: asks the AI to change one garment and keep the face, pose, lighting, and background the same.
+- **[Poster prompts for color and lettering (in Portuguese)](PROMPTS.md)**: ask the AI to match your exact brand color using its color code or switch to a font by name while keeping the wording the same.
+- **[Prompt to remove the background (in Portuguese)](PROMPTS.md)**: asks the AI to show only the product on a transparent background and keep its shape, color, and label the same.
+- **[Prompt to fix an unintended change (in Portuguese)](PROMPTS.md)**: points out just the part that changed and asks the AI to restore it to how it looked in the original photo.
+- **[Checklist for the edited photo (in Portuguese)](CHECKLIST.md)**: walks you through nine checks as you compare the original and edited photos side by side, including the face, pose, background, edges, color, and lettering.
+- **[Prompt builder (optional)](pedido_foto.py)**: writes a prompt that says which part to edit, what to change, and what to keep the same, so you can paste it into your AI image tool. It requires Python.
+
+**Also included**
+
+- **[Guide to building your own kit (in Portuguese)](PLAYBOOK.md)**: shows you how to build this kit from scratch with an AI coding tool, with step-by-step instructions, prompts, and a final check.
+- **[Prompt builder tests](tests/test_pedido_foto.py)**: use seven test cases to check that the prompt builder writes the right prompt and rejects invalid color codes. The tests cover the prompt builder itself.
+
 ---
 
 ## Technical installation

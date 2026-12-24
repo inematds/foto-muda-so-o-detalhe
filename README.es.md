@@ -39,6 +39,24 @@ Lee el repositorio https://github.com/inematds/foto-muda-so-o-detalhe (el README
 - El límite de uso de cada herramienta de imágenes depende de su plan.
 - El kit complementa los editores de imágenes. Canva sigue siendo una buena opción para montar el diseño completo.
 
+## Qué incluye el kit
+
+Este kit te ayuda a pedirle a la IA que cambie solo una parte de la foto, indicarle qué debe quedar igual y revisar si el resultado coincide con lo que pediste. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Instrucción para cambiar la ropa (en portugués)](PROMPTS.md)**: pide cambiar una prenda y mantener el rostro, la pose, la luz y el fondo.
+- **[Instrucciones para el cartel: color y tipografía (en portugués)](PROMPTS.md)**: piden aplicar el color exacto de tu marca indicando su código o cambiar la tipografía indicando el nombre de la fuente, sin modificar el texto.
+- **[Instrucción para quitar el fondo (en portugués)](PROMPTS.md)**: pide dejar solo el producto sobre un fondo transparente y mantener su forma, su color y su etiqueta.
+- **[Instrucción para corregir un detalle (en portugués)](PROMPTS.md)**: señala solo el detalle que quedó distinto en la foto nueva y pide dejarlo como estaba en la original.
+- **[Lista de verificación de la foto nueva (en portugués)](CHECKLIST.md)**: te guía en nueve pasos para comparar la foto original con la nueva y revisar el rostro, la pose, el fondo, los bordes, el color y la tipografía.
+- **[Generador de instrucciones (opcional)](pedido_foto.py)**: escribe una instrucción que indica qué parte de la foto quieres editar, qué debe cambiar y qué debe quedar igual, para que la pegues en la IA. Requiere Python.
+
+**Qué más incluye**
+
+- **[Manual para crear tu propio kit (en portugués)](PLAYBOOK.md)**: te muestra cómo recrear este kit desde cero con una IA de programación, con pasos, instrucciones y una revisión final.
+- **[Pruebas del generador de instrucciones](tests/test_pedido_foto.py)**: comprueban en siete casos que el generador escriba la instrucción adecuada y rechace los códigos de color inválidos. No ponen a prueba la IA.
+
 ---
 
 ## Instalación técnica
