@@ -34,6 +34,13 @@ Read the repository at https://github.com/inematds/foto-muda-so-o-detalhe (the R
 - Each image tool's usage limits depend on its plan.
 - Canva is still a good place to put together the entire design. The kit works alongside your image editor.
 
+## How much it costs
+
+The guide and the kit are free, and the kit doesn't charge for use. You only need an image AI tool, which can be the one you already use. Usage limits and billing depend on its plan: check the price on the official website.
+
+- **🧠 AI:** The image AI tool you choose edits the photo and makes the fixes. Each attempt counts toward its plan's usage limit.
+- **⚙️ Software, no AI:** The prompt builder (optional) writes the prompt and shows the checklist on your computer, with no internet and no AI usage.
+
 ## What’s in the kit
 
 This kit helps you ask the AI to change just one part of a photo, say what should stay the same, and check whether it followed your instructions. Here’s what you get:

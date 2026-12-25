@@ -38,6 +38,13 @@ Leia o repositório https://github.com/inematds/foto-muda-so-o-detalhe (o README
 - O limite de uso de cada ferramenta de imagem depende do plano dela.
 - O Canva continua sendo um bom lugar para montar a arte inteira; o kit não substitui editor nenhum.
 
+## Quanto custa
+
+O guia e o kit são gratuitos, e o kit não cobra por uso. Você só precisa de uma IA de imagem, que pode ser a que já usa. O limite de uso e a cobrança dependem do plano dela: confira o preço no site oficial.
+
+- **🧠 IA:** A IA de imagem que você escolher edita a foto e faz os consertos. Cada tentativa conta no limite do plano dela.
+- **⚙️ Programa, sem IA:** O montador de pedidos (opcional) escreve o texto e mostra o checklist no seu computador, sem internet e sem gastar IA.
+
 ## O que vem no kit
 
 Este kit serve para você pedir à IA que mude só um pedaço da foto, dizendo também o que tem de ficar igual, e conferir se ela obedeceu. Para isso, você recebe:

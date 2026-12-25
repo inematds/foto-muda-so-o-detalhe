@@ -39,6 +39,13 @@ Lee el repositorio https://github.com/inematds/foto-muda-so-o-detalhe (el README
 - El límite de uso de cada herramienta de imágenes depende de su plan.
 - El kit complementa los editores de imágenes. Canva sigue siendo una buena opción para montar el diseño completo.
 
+## Cuánto cuesta
+
+La guía y el kit son gratis, y el kit no cobra por uso. Solo necesitas una IA de imágenes, que puede ser la que ya usas. El límite de uso y el cobro dependen de su plan: revisa el precio en el sitio oficial.
+
+- **🧠 IA:** La IA de imágenes que elijas edita la foto y hace las correcciones. Cada intento cuenta en el límite de su plan.
+- **⚙️ Programa, sin IA:** El generador de instrucciones (opcional) escribe el texto y muestra la lista de verificación en tu computadora, sin internet y sin gastar IA.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a pedirle a la IA que cambie solo una parte de la foto, indicarle qué debe quedar igual y revisar si el resultado coincide con lo que pediste. Para eso, recibes lo siguiente:
